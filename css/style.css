@@ -23,6 +23,7 @@ body {
 .overlay {
   position: absolute;
   inset: 0;
+  z-index: 1; /* FullWindowCanvasがcanvasをbody末尾に移動してもオーバーレイを前面に保つ */
   display: flex;
   align-items: center;
   justify-content: center;

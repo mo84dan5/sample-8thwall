@@ -1,6 +1,7 @@
 // 8th Wall Engine Binary / three.js と接続するアダプタ層。
 // ドメインロジック(キューブ配置)は js/cubes.js に分離している。
 import {generateCubes} from './cubes.js'
+import {whenEnginesReady} from './engine-ready.js'
 
 const createCubeMesh = ({position, size, color}) => {
   const mesh = new window.THREE.Mesh(
@@ -72,17 +73,18 @@ const cubeScenePipelineModule = () => {
   }
 }
 
-const startXr = () => {
+const startXr = ({XR8, XRExtras}) => {
   const canvas = document.getElementById('camerafeed')
-  window.XR8.XrController.configure({disableWorldTracking: false})
-  window.XR8.addCameraPipelineModules([
-    window.XR8.GlTextureRenderer.pipelineModule(), // カメラ映像の描画
-    window.XR8.Threejs.pipelineModule(),           // three.jsシーンの合成
-    window.XR8.XrController.pipelineModule(),      // SLAMによる6DOFトラッキング
+  XR8.XrController.configure({disableWorldTracking: false})
+  XR8.addCameraPipelineModules([
+    XR8.GlTextureRenderer.pipelineModule(),          // カメラ映像の描画
+    XR8.Threejs.pipelineModule(),                    // three.jsシーンの合成
+    XR8.XrController.pipelineModule(),               // SLAMによる6DOFトラッキング
+    XRExtras.FullWindowCanvas.pipelineModule(),      // canvasを常にウィンドウ全体に追従(回転・リサイズ対応)
     cubeScenePipelineModule(),
   ])
-  canvas.addEventListener('touchstart', () => window.XR8.XrController.recenter())
-  window.XR8.run({canvas})
+  canvas.addEventListener('touchstart', () => XR8.XrController.recenter())
+  XR8.run({canvas})
 }
 
-window.XR8 ? startXr() : window.addEventListener('xrloaded', startXr, {once: true})
+whenEnginesReady(window).then(startXr)
