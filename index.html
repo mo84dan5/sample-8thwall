@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>8th Wall 6DOF Cubes</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- three.js (8th Wall Engine は window.THREE を参照するため先に読み込む) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <!-- 8th Wall Engine Binary (SLAM同梱・商用/非商用とも無償・appKey不要) -->
+  <script src="https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr.js" async crossorigin="anonymous" data-preload-chunks="slam"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <canvas id="camerafeed"></canvas>
+
+  <div id="loading" class="overlay">
+    <p>カメラを起動しています…<br>カメラの使用を許可してください</p>
+  </div>
+  <div id="hint" class="overlay overlay--toast hidden">
+    <p>端末を動かすとキューブの周りを移動できます(6DOF)。画面タップで原点をリセット</p>
+  </div>
+  <div id="tracking-limited" class="overlay overlay--toast hidden">
+    <p>トラッキングが不安定です。明るい場所で端末をゆっくり動かしてください</p>
+  </div>
+  <div id="camera-error" class="overlay hidden">
+    <p>カメラを起動できませんでした。<br>ブラウザのカメラ許可設定を確認し、ページを再読み込みしてください</p>
+  </div>
+</body>
+</html>

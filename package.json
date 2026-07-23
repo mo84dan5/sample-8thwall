@@ -1,0 +1,12 @@
+{
+  "name": "sample-8thwall-cubes",
+  "version": "1.0.0",
+  "description": "8th Wall Engine Binary(無料商用利用可)で6DOFのキューブを表示するWebARサンプル",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}
